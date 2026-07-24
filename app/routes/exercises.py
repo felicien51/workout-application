@@ -10,9 +10,12 @@ exercises_bp = Blueprint("exercises", __name__, url_prefix="/exercises")
 
 @exercises_bp.get("")
 def get_exercises():
-    exercises = Exercise.query.all()
+    category = request.args.get("category")
+    query = Exercise.query
+    if category:
+        query = query.filter(Exercise.category == category.lower())
+    exercises = query.all()
     return jsonify(exercises_schema.dump(exercises)), 200
-
 
 @exercises_bp.get("/<int:id>")
 def get_exercise(id):
