@@ -104,5 +104,4 @@ workout-app/
 ## Tests
 
 Manual verification was done via Flask's test client, exercising
-every endpoint's success and validation-failure paths (see git
-history / commits for the smoke-test run before submission).
+every endpoint's success and validation-failure paths 
