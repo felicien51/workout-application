@@ -49,6 +49,14 @@ class Exercise(db.Model):
                 f"Category must be one of: {', '.join(sorted(VALID_CATEGORIES))}."
             )
         return value.lower()
+    
+    @validates("equipment")
+    def validate_equipment(self, key, value):
+        if value is not None:
+            value = value.strip()
+            if len(value) > 100:
+                raise ValueError("Equipment description must be 100 characters or fewer.")
+        return value
 
     def to_dict(self, include_workout_exercises=False):
         data = {
@@ -110,6 +118,8 @@ class Workout(db.Model):
 
     def __repr__(self):
         return f"<Workout {self.id} {self.date}>"
+    
+    
 
 
 class WorkoutExercise(db.Model):
